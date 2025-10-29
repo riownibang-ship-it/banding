@@ -1,0 +1,12 @@
+{
+  "name": "jrd-telegram-email-protocol",
+  "version": "1.0.0",
+  "description": "Vercel Serverless Function to control Telegram Bot and send email.",
+  "main": "api/submit.js",
+  "scripts": {
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.13"
+  }
+}
