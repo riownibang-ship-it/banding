@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JRD PROJEK - Cyber Protocol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS DARI VERSI FUTURISTIC (Neon Blue/Purple) */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --color-bg-dark-primary: #0A0A10;
+            --color-bg-dark-secondary: #1C0F2C;
+            --color-neon-blue: #00FFFF;
+            --color-neon-purple: #8A2BE2;
+            --color-text-light: #E0E0E0;
+            --color-card-bg: rgba(25, 25, 30, 0.9);
+        }
+        body {
+            background-color: var(--color-bg-dark-primary); font-family: 'Roboto', sans-serif; color: var(--color-text-light);
+            display: flex; flex-direction: column; min-height: 100vh; margin: 0; overflow-x: hidden; position: relative;
+        }
+
+        /* --- BACKGROUND SELALU BERGERAK (Neon Waves & Lines) --- */
+        .futuristic-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background: linear-gradient(135deg, var(--color-bg-dark-primary) 0%, var(--color-bg-dark-secondary) 100%); overflow: hidden; filter: brightness(0.9); }
+        .neon-wave, .abstract-line { position: absolute; opacity: 0.4; filter: blur(15px); animation: waveMotion 30s infinite linear; mix-blend-mode: screen; }
+        .neon-wave { border-radius: 50%; background: radial-gradient(circle, var(--color-neon-blue) 0%, transparent 70%); width: 70vw; height: 70vw; animation-duration: 25s; }
+        .neon-wave-1 { top: -20vh; left: -20vw; }
+        .neon-wave-2 { bottom: -25vh; right: -30vw; background: radial-gradient(circle, var(--color-neon-purple) 0%, transparent 70%); animation-duration: 35s; }
+        .neon-wave-3 { top: 30vh; right: 10vw; width: 50vw; height: 50vw; animation-duration: 28s; }
+        .abstract-line { background: linear-gradient(90deg, transparent 0%, var(--color-neon-blue) 20%, var(--color-neon-purple) 80%, transparent 100%); height: 3px; width: 150vw; transform-origin: center center; animation: lineMotion 40s infinite linear; }
+        .abstract-line-1 { top: 15vh; left: -50vw; animation-duration: 40s; animation-delay: 0s; transform: rotate(15deg); }
+        .abstract-line-2 { top: 60vh; left: -70vw; animation-duration: 35s; animation-delay: 10s; transform: rotate(-10deg); }
+        .abstract-line-3 { bottom: 10vh; left: -60vw; animation-duration: 45s; animation-delay: 20s; transform: rotate(5deg); }
+        @keyframes waveMotion { 0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.4; } 50% { opacity: 0.6; } 100% { transform: translate(50vw, 50vh) scale(1.1) rotate(360deg); opacity: 0.4; } }
+        @keyframes lineMotion { 0% { transform: translateX(0) rotate(var(--line-angle, 0deg)); opacity: 0.3; } 50% { opacity: 0.6; } 100% { transform: translateX(100vw) rotate(var(--line-angle, 0deg)); opacity: 0.3; } }
+
+        /* --- HEADER & LOGO --- */
+        .header { width: 90%; max-width: 1200px; margin: 0 auto; padding: 20px 0; z-index: 10; }
+        .logo-image { height: 45px; width: auto; display: block; opacity: 1; filter: drop-shadow(0 0 5px var(--color-neon-blue)); animation: logoPulse 4s infinite alternate; }
+        @keyframes logoPulse { 0%, 100% { filter: drop-shadow(0 0 5px var(--color-neon-blue)); opacity: 1; } 50% { filter: drop-shadow(0 0 10px var(--color-neon-purple)); opacity: 0.9; } }
+
+        /* --- Konten Utama & Card --- */
+        .main-content { flex-grow: 1; display: flex; justify-content: center; align-items: center; width: 100%; padding: 20px; z-index: 5; }
+        .card { background: var(--color-card-bg); border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 25px var(--color-neon-blue); border: 1px solid rgba(0, 255, 255, 0.3); padding: 30px 20px; max-width: 450px; width: 100%; text-align: center; }
+
+        /* --- Input --- */
+        input[type="text"] { width: 100%; padding: 15px; font-size: 1em; border-radius: 10px; margin-bottom: 20px; background: rgba(40, 40, 50, 0.7); border: 1px solid rgba(0, 255, 255, 0.2); color: var(--color-text-light); text-align: center; transition: all 0.3s; }
+        input[type="text"]:focus { outline: none; border-color: var(--color-neon-blue); box-shadow: 0 0 15px var(--color-neon-blue); }
+
+        /* --- Tombol Aksi (Cyberpunk) --- */
+        button { padding: 15px; font-size: 1.1em; font-weight: 700; color: var(--color-text-light); background: linear-gradient(90deg, var(--color-neon-purple) 0%, var(--color-neon-blue) 100%); border: none; border-radius: 10px; cursor: pointer; width: 100%; text-transform: uppercase; box-shadow: 0 5px 15px rgba(0, 255, 255, 0.3); transition: all 0.3s; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+        button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px var(--color-neon-blue), 0 0 30px var(--color-neon-purple); }
+        
+        /* Animasi Tombol (Loading dan Sukses) */
+        button.is-loading { background: linear-gradient(90deg, #555 0%, #777 100%); color: #ccc; cursor: wait; pointer-events: none; }
+        button.is-loading::after { content: ' .'; animation: dotLoader 1.5s infinite steps(3); display: inline-block; width: 20px; text-align: left; }
+        @keyframes dotLoader { 0% { content: ' .'; } 33% { content: ' ..'; } 66% { content: ' ...'; } }
+        button.is-success { background: linear-gradient(90deg, #00C853 0%, #00B146 100%); color: #fff; animation: pulseSuccess 0.5s forwards; }
+
+        /* --- Pesan Status & Footer --- */
+        #message { margin-top: 15px; padding: 10px; font-size: 0.9em; opacity: 0; transition: opacity 0.5s ease; color: var(--color-text-light); }
+        #message.show { opacity: 1; }
+        .footer { width: 100%; background-color: var(--color-bg-dark-primary); color: rgba(224, 224, 224, 0.7); padding: 20px 10px; text-align: center; border-top: 2px solid var(--color-neon-blue); font-size: 0.75em; z-index: 10; }
+        .footer-link { color: var(--color-neon-blue); text-decoration: none; margin: 0 10px; transition: color 0.3s; }
+        .footer-text-muted { opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <div class="futuristic-background">
+        <div class="neon-wave neon-wave-1"></div>
+        <div class="neon-wave neon-wave-2"></div>
+        <div class="neon-wave neon-wave-3"></div>
+        <div class="abstract-line abstract-line-1" style="--line-angle: 15deg;"></div>
+        <div class="abstract-line abstract-line-2" style="--line-angle: -10deg;"></div>
+        <div class="abstract-line abstract-line-3" style="--line-angle: 5deg;"></div>
+    </div>
+
+    <div class="header">
+        <img src="jd.png" alt="JRD PROJEK Logo" class="logo-image">
+    </div>
+
+    <div class="main-content">
+        <div class="card">
+            <form id="bandingForm">
+                <div class="input-group">
+                    <input type="text" id="nomorWA" placeholder="Masukkan Nomor WhatsApp Anda (+62...)" required>
+                </div>
+                
+                <button type="submit" id="submitButton">
+                    KIRIM PERMOHONAN
+                </button>
+            </form>
+
+            <p id="message"></p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p style="margin-bottom: 8px;">Sistem Pemulihan Akun Otomatis.</p>
+        <a href="#" class="footer-link">Panduan Penggunaan</a> | 
+        <a href="#" class="footer-link">Kontak Developer</a> |
+        <a href="#" class="footer-link">Status Server</a>
+        <p class="footer-text-muted" style="margin-top: 8px;">© 2025 JRD PROJEK. *Powered by Vercel*</p>
+    </div>
+
+    <script>
+        document.getElementById('bandingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const nomorWA = document.getElementById('nomorWA').value;
+            const messageElement = document.getElementById('message');
+            const submitButton = document.getElementById('submitButton');
+            
+            // 1. Reset & Loading State
+            messageElement.textContent = '';
+            messageElement.classList.remove('show');
+            submitButton.disabled = true;
+            submitButton.classList.remove('is-success');
+            submitButton.classList.add('is-loading');
+            submitButton.textContent = 'MEMPROSES...'; 
+            
+            // 2. Mulai Proses NYATA (FETCH ke Serverless Function Vercel)
+            fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ number: nomorWA })
+            })
+            .then(response => response.json())
+            .then(data => {
+                submitButton.classList.remove('is-loading');
+
+                if (data.success) {
+                    submitButton.classList.add('is-success');
+                    submitButton.textContent = '✅ SUKSES DIKIRIM!';
+                    
+                    messageElement.textContent = data.message || 'Permohonan berhasil diteruskan.';
+                    messageElement.style.color = 'var(--color-neon-blue)'; 
+                } else {
+                    submitButton.textContent = 'GAGAL (COBA LAGI)';
+                    submitButton.style.background = 'linear-gradient(90deg, #dc3545 0%, #c82333 100%)'; 
+                    messageElement.textContent = data.message || 'Terjadi kesalahan pada server saat mengirim email.';
+                    messageElement.style.color = 'red';
+                }
+                
+                messageElement.classList.add('show');
+
+                // 3. Kembalikan tombol ke kondisi awal setelah 4 detik
+                setTimeout(() => {
+                    submitButton.classList.remove('is-success');
+                    submitButton.style.background = ''; // Reset ke gradien default (Neon)
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'KIRIM PERMOHONAN';
+                    messageElement.classList.remove('show');
+                }, 4000);
+
+            })
+            .catch(error => {
+                // Logika Gagal Koneksi/Jaringan
+                submitButton.classList.remove('is-loading');
+                submitButton.disabled = false;
+                submitButton.textContent = 'KIRIM PERMOHONAN';
+                submitButton.style.background = 'linear-gradient(90deg, #dc3545 0%, #c82333 100%)';
+                messageElement.textContent = 'Gagal terhubung ke server. Periksa koneksi atau konfigurasi Vercel.';
+                messageElement.style.color = 'red';
+                messageElement.classList.add('show');
+
+                setTimeout(() => {
+                    messageElement.classList.remove('show');
+                    submitButton.style.background = '';
+                }, 4000); 
+            });
+        });
+    </script>
+</body>
+</html>
